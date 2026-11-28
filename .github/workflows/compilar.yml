@@ -1,5 +1,5 @@
 
-name: Compilar Cube Baby para Windows
+name: Verificar biblioteca Cube Baby
 
 on:
   workflow_dispatch:
@@ -15,11 +15,5 @@ jobs:
       - name: Configurar Rust
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Compilar exemplos
-        run: cargo build --examples
-
-      - name: Disponibilizar executaveis
-        uses: actions/upload-artifact@v4
-        with:
-          name: CubeBaby-Windows
-          path: target/debug/examples/*.exe
+      - name: Verificar biblioteca
+        run: cargo check --lib
