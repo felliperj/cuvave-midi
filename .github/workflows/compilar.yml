@@ -1,5 +1,5 @@
 
-name: Verificar biblioteca Cube Baby
+name: Cube Baby - Compilar Scanner MIDI
 
 on:
   workflow_dispatch:
@@ -17,3 +17,12 @@ jobs:
 
       - name: Verificar biblioteca
         run: cargo check --lib
+
+      - name: Compilar scanner MIDI
+        run: cargo build --example list_midi
+
+      - name: Disponibilizar executavel
+        uses: actions/upload-artifact@v4
+        with:
+          name: CubeBaby-Scanner-Windows
+          path: target/debug/list_midi.exe
