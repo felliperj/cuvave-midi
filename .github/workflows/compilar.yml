@@ -25,4 +25,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: CubeBaby-Scanner-Windows
-         path: target/debug/examples/list_midi.exe
+          path: target/debug/examples/list_midi.exe
+          if-no-files-found: error
