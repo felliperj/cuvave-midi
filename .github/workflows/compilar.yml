@@ -1,0 +1,25 @@
+
+name: Compilar Cube Baby para Windows
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Baixar codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Compilar exemplos
+        run: cargo build --examples
+
+      - name: Disponibilizar executaveis
+        uses: actions/upload-artifact@v4
+        with:
+          name: CubeBaby-Windows
+          path: target/debug/examples/*.exe
